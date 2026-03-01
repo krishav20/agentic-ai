@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic AI — The Future is Autonomous</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0d1220;
+    --surface2: #131929;
+    --border: rgba(99,179,237,0.15);
+    --accent: #63b3ed;
+    --accent2: #f6ad55;
+    --accent3: #68d391;
+    --text: #e8eaf0;
+    --muted: #7a8299;
+    --glow: rgba(99,179,237,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(5,8,16,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent2); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(99,179,237,0.1);
+    border: 1px solid rgba(99,179,237,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    color: var(--accent2);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn {
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #050810;
+    border: none;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: #90cdf4;
+    box-shadow: 0 0 30px var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ORBS */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.25;
+    animation: drift 8s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #63b3ed, transparent);
+    top: -100px; left: -150px;
+  }
+
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #f6ad55, transparent);
+    top: 200px; right: -100px;
+    animation-delay: -3s;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(30px, -40px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* WHAT IS AGENTIC */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .what-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .what-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .what-card:hover {
+    border-color: rgba(99,179,237,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .what-card:hover::before { opacity: 1; }
+
+  .what-card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .what-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .what-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* USE CASES */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+  }
+
+  .case-card:hover {
+    border-color: rgba(246,173,85,0.4);
+    box-shadow: 0 0 30px rgba(246,173,85,0.1);
+    transform: translateY(-3px);
+  }
+
+  .case-tag {
+    display: inline-block;
+    background: rgba(246,173,85,0.15);
+    color: var(--accent2);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .case-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-card p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
+    opacity: 0.4;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.3rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+  }
+
+  .timeline-year {
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 550px;
+  }
+
+  .timeline-item.future h3 { color: var(--accent2); }
+  .timeline-item.future::before { background: var(--accent2); box-shadow: 0 0 15px var(--accent2); }
+
+  /* DEMO SECTION */
+  .demo-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  }
+
+  .demo-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .demo-tab {
+    padding: 1rem 2rem;
+    cursor: pointer;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .demo-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .demo-tab:hover { color: var(--text); }
+
+  .demo-panel { display: none; padding: 2rem; }
+  .demo-panel.active { display: block; }
+
+  .demo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .demo-left h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .demo-left p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .demo-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .example-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .example-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .demo-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .demo-input:focus { border-color: var(--accent); }
+
+  .demo-btn {
+    background: var(--accent);
+    color: #050810;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .demo-btn:hover {
+    background: #90cdf4;
+    box-shadow: 0 0 20px var(--glow);
+  }
+
+  .demo-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .demo-output {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-height: 280px;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--muted);
+    position: relative;
+    overflow-y: auto;
+    max-height: 400px;
+  }
+
+  .demo-output-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-r { background: #fc8181; }
+  .dot-y { background: #f6ad55; }
+  .dot-g { background: #68d391; }
+
+  .output-label {
+    margin-left: auto;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  #output-text, #hf-output-text {
+    white-space: pre-wrap;
+    color: var(--text);
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--accent);
+    animation: blink 1s infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .placeholder-msg {
+    color: var(--muted);
+    font-style: italic;
+    opacity: 0.6;
+  }
+
+  /* HF DEMO */
+  .hf-models {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .hf-model-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.68rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hf-model-btn.active {
+    border-color: var(--accent3);
+    color: var(--accent3);
+    background: rgba(104,211,145,0.1);
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 4rem 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* DIVIDER */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(99,179,237,0.3);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 768px) {
+    .what-grid, .cases-grid, .demo-inner, .stats-row { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .demo-tabs { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Agent<span>AI</span></div>
+  <ul class="nav-links">
+    <li><a href="#what">What is it</a></li>
+    <li><a href="#cases">Use Cases</a></li>
+    <li><a href="#demos">Live Demos</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <a class="btn btn-primary" href="#demos">Try Live →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="position:relative; z-index:1;">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-badge">Live AI Models Inside ↓</div>
+
+  <h1>
+    The Rise of<br>
+    <em>Agentic</em> AI
+  </h1>
+
+  <p class="hero-sub">
+    AI that doesn't just respond — it reasons, plans, acts, and adapts.
+    Explore the technology shaping the next decade of intelligence.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#demos" class="btn btn-primary">Try Live Demos</a>
+    <a href="#what" class="btn btn-outline">Learn More</a>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- STATS -->
+<section style="padding: 4rem 2rem;">
+  <div class="stats-row" style="max-width:1100px; margin:0 auto;">
+    <div class="stat-card">
+      <div class="stat-num">$47B</div>
+      <div class="stat-label">Agentic AI Market by 2030</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10x</div>
+      <div class="stat-label">Tasks Automated vs LLMs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Live AI APIs Showcased</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Potential Applications</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- WHAT IS AGENTIC AI -->
+<section id="what">
+  <div class="section-label">01 — Foundation</div>
+  <h2 class="section-title">What is <em>Agentic AI?</em></h2>
+  <p class="section-desc">
+    Agentic AI refers to AI systems capable of autonomous goal-directed behavior — 
+    perceiving their environment, making decisions, taking actions, and learning from outcomes 
+    without continuous human guidance.
+  </p>
+
+  <div class="what-grid">
+    <div class="what-card">
+      <div class="what-card-icon">🧠</div>
+      <h3>Reasoning & Planning</h3>
+      <p>Unlike traditional AI that gives one-shot responses, agentic systems break goals into sub-tasks, reason through steps, and create dynamic execution plans.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-card-icon">🔧</div>
+      <h3>Tool Use</h3>
+      <p>Agents can invoke external tools — web search, code execution, APIs, databases — to gather information and take real-world actions autonomously.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-card-icon">🔁</div>
+      <h3>Feedback Loops</h3>
+      <p>Agentic AI observes the results of its actions and self-corrects — continuously refining its strategy to achieve the goal more effectively.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-card-icon">🤝</div>
+      <h3>Multi-Agent Systems</h3>
+      <p>Multiple specialized agents collaborate, delegate, and coordinate — forming intelligent networks that tackle complex problems beyond any single model.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- USE CASES -->
+<section id="cases">
+  <div class="section-label">02 — Applications</div>
+  <h2 class="section-title">Real-World <em>Use Cases</em></h2>
+  <p class="section-desc">Agentic AI is already transforming industries — from automating entire workflows to acting as a co-pilot for complex human decisions.</p>
+
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-tag">Healthcare</div>
+      <h3>Clinical Research Agents</h3>
+      <p>Autonomous agents scan thousands of medical papers, extract data, form hypotheses, and run statistical analyses — compressing months of research into hours.</p>
+    </div>
+    <div class="case-card">
+      <div class="case-tag">Finance</div>
+      <h3>Portfolio Management</h3>
+      <p>AI agents monitor markets, analyze sentiment, rebalance portfolios, and execute trades 24/7 — adapting to macro changes in real-time.</p>
+    </div>
+    <div class="case-card">
+      <div class="case-tag">Software</div>
+      <h3>Autonomous Coding</h3>
+      <p>Agents write, test, debug, and deploy code end-to-end. Tools like Claude Code and Devin reduce development cycles dramatically.</p>
+    </div>
+    <div class="case-card">
+      <div class="case-tag">Customer Service</div>
+      <h3>Intelligent Support</h3>
+      <p>Multi-step agents resolve complex customer issues by accessing CRM systems, processing refunds, escalating intelligently — without human handoffs.</p>
+    </div>
+    <div class="case-card">
+      <div class="case-tag">Legal</div>
+      <h3>Contract Intelligence</h3>
+      <p>Legal agents review thousands of documents, flag risks, suggest amendments, and maintain compliance audits across entire contract portfolios.</p>
+    </div>
+    <div class="case-card">
+      <div class="case-tag">Education</div>
+      <h3>Personalized Tutors</h3>
+      <p>Adaptive agents assess understanding gaps, generate custom exercises, track progress, and adjust curriculum dynamically per learner.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- LIVE DEMOS -->
+<section id="demos">
+  <div class="section-label">03 — Live AI</div>
+  <h2 class="section-title">Try the <em>Demos</em></h2>
+  <p class="section-desc">Interact with real AI models — Claude (Anthropic) and Hugging Face — directly in your browser. No sign-up needed.</p>
+
+  <div class="demo-container">
+    <div class="demo-tabs">
+      <button class="demo-tab active" onclick="switchTab('claude')">🤖 Claude (Anthropic)</button>
+      <button class="demo-tab" onclick="switchTab('hf')">🤗 Hugging Face</button>
+    </div>
+
+    <!-- CLAUDE TAB -->
+    <div class="demo-panel active" id="tab-claude">
+      <div class="demo-inner">
+        <div class="demo-left">
+          <h3>Ask Claude About Agentic AI</h3>
+          <p>Powered by Claude Sonnet 4. Ask anything about AI agents, their capabilities, future implications, or how they work.</p>
+
+          <div class="demo-examples">
+            <div class="section-label" style="margin-bottom:0.5rem;">Quick prompts →</div>
+            <button class="example-chip" onclick="setPrompt('claude', this.textContent)">How does an AI agent differ from a chatbot?</button>
+            <button class="example-chip" onclick="setPrompt('claude', this.textContent)">Explain multi-agent orchestration with an example</button>
+            <button class="example-chip" onclick="setPrompt('claude', this.textContent)">What are the biggest risks of autonomous AI agents?</button>
+            <button class="example-chip" onclick="setPrompt('claude', this.textContent)">How will agentic AI change software development?</button>
+          </div>
+
+          <div class="input-row">
+            <textarea class="demo-input" id="claude-input" rows="2" placeholder="Ask anything about Agentic AI..."></textarea>
+            <button class="demo-btn" id="claude-btn" onclick="runClaude()">Ask →</button>
+          </div>
+        </div>
+
+        <div class="demo-output">
+          <div class="demo-output-header">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span class="output-label">claude-sonnet-4</span>
+          </div>
+          <div id="output-text"><span class="placeholder-msg">Claude's response will appear here...</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HF TAB -->
+    <div class="demo-panel" id="tab-hf">
+      <div class="demo-inner">
+        <div class="demo-left">
+          <h3>Hugging Face Inference</h3>
+          <p>Free models via the Hugging Face Inference API. Ask questions about AI — results come directly from open-source models.</p>
+
+          <div class="section-label" style="margin-bottom:0.5rem;">Select model →</div>
+          <div class="hf-models">
+            <button class="hf-model-btn active" onclick="selectModel(this, 'google/flan-t5-base')">Flan-T5 Base</button>
+            <button class="hf-model-btn" onclick="selectModel(this, 'mistralai/Mistral-7B-Instruct-v0.3')">Mistral 7B</button>
+            <button class="hf-model-btn" onclick="selectModel(this, 'tiiuae/falcon-7b-instruct')">Falcon 7B</button>
+          </div>
+
+          <div class="demo-examples" style="margin-top:1rem;">
+            <div class="section-label" style="margin-bottom:0.5rem;">Try these →</div>
+            <button class="example-chip" onclick="setPrompt('hf', this.textContent)">What is an AI agent?</button>
+            <button class="example-chip" onclick="setPrompt('hf', this.textContent)">Name 3 applications of agentic AI</button>
+            <button class="example-chip" onclick="setPrompt('hf', this.textContent)">Define reinforcement learning in one sentence</button>
+          </div>
+
+          <div class="input-row" style="margin-top:1rem;">
+            <textarea class="demo-input" id="hf-input" rows="2" placeholder="Ask any AI question..."></textarea>
+            <button class="demo-btn" id="hf-btn" onclick="runHF()">Ask →</button>
+          </div>
+        </div>
+
+        <div class="demo-output">
+          <div class="demo-output-header">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span class="output-label" id="hf-model-label">flan-t5-base</span>
+          </div>
+          <div id="hf-output-text"><span class="placeholder-msg">Model response will appear here...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label">04 — Future Trends</div>
+  <h2 class="section-title">The <em>Roadmap</em> Ahead</h2>
+  <p class="section-desc">Where is Agentic AI headed? Here's the trajectory from now to the next decade.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2022 – 2023 · Now</div>
+      <h3>LLM Assistants & Early Agents</h3>
+      <p>ChatGPT, Claude, and Gemini demonstrate powerful language capabilities. Early agent frameworks like LangChain and AutoGPT emerge, showing multi-step reasoning potential.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2024 – 2025 · Present</div>
+      <h3>Specialized Task Agents</h3>
+      <p>Agents go to work: coding agents (Claude Code, Devin), research agents, browser automation. Companies deploy agents in controlled workflows. Tool use and memory become standard.</p>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">2025 – 2027 · Near Future</div>
+      <h3>Multi-Agent Collaboration at Scale</h3>
+      <p>Teams of specialized AI agents collaborate on complex enterprise workflows. Agents negotiate, delegate, and verify each other's work. Human-in-the-loop shifts from constant to exception-based.</p>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">2027 – 2030 · Mid-Term</div>
+      <h3>Autonomous Economic Actors</h3>
+      <p>AI agents independently manage business processes end-to-end — from procurement to customer service to reporting. New governance frameworks emerge for AI accountability.</p>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">2030+ · Long Horizon</div>
+      <h3>General-Purpose Agent Networks</h3>
+      <p>Persistent agents with long-term memory, continuous learning, and cross-domain expertise form interconnected intelligence networks — the foundation of a post-automation economy.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<footer>
+  <p style="font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:0.5rem;">Agent<span style="color:var(--accent2)">AI</span></p>
+  <p style="margin-bottom:1rem;">Built with Claude (Anthropic) · Hugging Face Inference API · Open Web</p>
+  <p>Powered by <a href="https://anthropic.com" target="_blank">Anthropic Claude</a> &amp; <a href="https://huggingface.co" target="_blank">Hugging Face</a> · Free APIs · No tracking</p>
+</footer>
+
+<script>
+  // TAB SWITCHING
+  function switchTab(tab) {
+    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`#tab-${tab}`).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // SET PROMPT
+  function setPrompt(type, text) {
+    document.getElementById(`${type}-input`).value = text;
+  }
+
+  // HF MODEL SELECTION
+  let selectedHFModel = 'google/flan-t5-base';
+  function selectModel(btn, model) {
+    document.querySelectorAll('.hf-model-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedHFModel = model;
+    document.getElementById('hf-model-label').textContent = model.split('/')[1];
+  }
+
+  // STREAM TEXT EFFECT
+  function streamText(elementId, text, speed = 18) {
+    const el = document.getElementById(elementId);
+    el.innerHTML = '';
+    let i = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'typing-cursor';
+    el.appendChild(cursor);
+
+    const interval = setInterval(() => {
+      if (i < text.length) {
+        el.insertBefore(document.createTextNode(text[i]), cursor);
+        i++;
+      } else {
+        clearInterval(interval);
+        cursor.remove();
+      }
+    }, speed);
+  }
+
+  // CLAUDE API
+  async function runClaude() {
+    const input = document.getElementById('claude-input').value.trim();
+    if (!input) return;
+
+    const btn = document.getElementById('claude-btn');
+    const output = document.getElementById('output-text');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Thinking...';
+    output.innerHTML = '<span class="placeholder-msg">Claude is reasoning...</span>';
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: 'You are an expert on Agentic AI, AI agents, and the future of artificial intelligence. Give insightful, engaging, and informative answers. Keep responses clear and under 200 words unless depth is needed.',
+          messages: [{ role: 'user', content: input }]
+        })
+      });
+
+      const data = await response.json();
+      const text = data.content?.[0]?.text || 'No response received.';
+      streamText('output-text', text);
+    } catch (err) {
+      output.innerHTML = `<span style="color:#fc8181;">Error: ${err.message}. Make sure you're running this in claude.ai where the API is available.</span>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Ask →';
+    }
+  }
+
+  // HUGGING FACE API (free inference)
+  async function runHF() {
+    const input = document.getElementById('hf-input').value.trim();
+    if (!input) return;
+
+    const btn = document.getElementById('hf-btn');
+    const output = document.getElementById('hf-output-text');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Loading...';
+    output.innerHTML = '<span class="placeholder-msg">Model is processing...</span>';
+
+    try {
+      const response = await fetch(`https://api-inference.huggingface.co/models/${selectedHFModel}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ inputs: input, parameters: { max_new_tokens: 200, do_sample: true } })
+      });
+
+      const data = await response.json();
+      let text = '';
+
+      if (Array.isArray(data) && data[0]?.generated_text) {
+        text = data[0].generated_text;
+        // Remove echoed input for instruction models
+        if (text.startsWith(input)) text = text.slice(input.length).trim();
+      } else if (data.error) {
+        text = `Model loading: ${data.error}. Try again in ~20 seconds (models load on first call).`;
+      } else {
+        text = JSON.stringify(data, null, 2);
+      }
+
+      streamText('hf-output-text', text || 'No output generated.', 12);
+    } catch (err) {
+      output.innerHTML = `<span style="color:#fc8181;">Error: ${err.message}</span>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Ask →';
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('claude-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runClaude(); }
+    });
+    document.getElementById('hf-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runHF(); }
+    });
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.what-card, .case-card, .timeline-item, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
